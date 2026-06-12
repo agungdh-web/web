@@ -194,16 +194,16 @@
                     const response = await fetch('{{ route('login.store') }}', {
                         method: 'POST',
                         headers: {
-                            'Accept': 'application/json',
-                            'X-Requested-With': 'XMLHttpRequest',
                             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
                         },
                         body: new FormData(this.$el),
                     });
                     if (response.ok) {
                         const finalPath = new URL(response.url, window.location.origin).pathname;
-                        if (finalPath === new URL(this.loginPath, window.location.origin).pathname) {
+                        const loginPath = new URL(this.loginPath, window.location.origin).pathname;
+                        if (finalPath === loginPath) {
                             Toast.fire({ icon: 'error', title: 'Email atau password salah.' });
+                            this.password = '';
                         } else {
                             Toast.fire({ icon: 'success', title: 'Login berhasil' });
                             window.location.href = response.url;
