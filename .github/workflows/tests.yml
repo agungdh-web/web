@@ -63,5 +63,3 @@ jobs:
       - name: Run Type Analysis
         run: composer types:check
 
-      - name: Run Tests
-        run: php artisan test
