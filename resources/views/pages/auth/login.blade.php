@@ -80,6 +80,20 @@
     />
     <!--end::Third Party Plugin(Bootstrap Icons)-->
 
+    <!--begin::Third Party Plugin(SweetAlert2)-->
+    <link
+        rel="stylesheet"
+        href="{{ asset('vendor/sweetalert2/sweetalert2.min.css') }}"
+    />
+    <!--end::Third Party Plugin(SweetAlert2)-->
+
+    <!--begin::Third Party Plugin(Toastr)-->
+    <link
+        rel="stylesheet"
+        href="{{ asset('vendor/toastr/toastr.min.css') }}"
+    />
+    <!--end::Third Party Plugin(Toastr)-->
+
     <!--begin::Required Plugin(AdminLTE)-->
     <link rel="stylesheet" href="/adminlte/css/adminlte.css" />
     <!--end::Required Plugin(AdminLTE)-->
@@ -142,7 +156,11 @@
 <script src="/adminlte/js/adminlte.js"></script>
 <!--end::Required Plugin(AdminLTE)--><!--begin::Alpine.js-->
 <script defer src="{{ asset('vendor/alpinejs/alpine.min.js') }}"></script>
-<!--end::Alpine.js--><!--begin::OverlayScrollbars Configure-->
+<!--end::Alpine.js--><!--begin::SweetAlert2-->
+<script src="{{ asset('vendor/sweetalert2/sweetalert2.min.js') }}"></script>
+<!--end::SweetAlert2--><!--begin::Toastr-->
+<script src="{{ asset('vendor/toastr/toastr.min.js') }}"></script>
+<!--end::Toastr--><!--begin::OverlayScrollbars Configure-->
 <script>
     const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
     const Default = {
