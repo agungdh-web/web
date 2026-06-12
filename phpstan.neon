@@ -11,3 +11,8 @@ parameters:
         - routes/
 
     level: 7
+
+    ignoreErrors:
+        -
+            message: '#^Trait App\\Concerns\\ProfileValidationRules is used zero times#'
+            path: app/Concerns/ProfileValidationRules.php
