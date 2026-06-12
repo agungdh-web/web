@@ -140,7 +140,9 @@
 <script src="{{ asset('vendor/bootstrap/bootstrap.min.js') }}"></script>
 <!--end::Required Plugin(Bootstrap 5)--><!--begin::Required Plugin(AdminLTE)-->
 <script src="/adminlte/js/adminlte.js"></script>
-<!--end::Required Plugin(AdminLTE)--><!--begin::OverlayScrollbars Configure-->
+<!--end::Required Plugin(AdminLTE)--><!--begin::Alpine.js-->
+<script defer src="{{ asset('vendor/alpinejs/alpine.min.js') }}"></script>
+<!--end::Alpine.js--><!--begin::OverlayScrollbars Configure-->
 <script>
     const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
     const Default = {
