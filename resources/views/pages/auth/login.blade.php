@@ -36,6 +36,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
@@ -110,15 +111,35 @@
         <div class="card-body login-card-body">
             <p class="login-box-msg">Sign in to start your session</p>
 
-            <form action="/adminlte/index3.html" method="post">
+            <form
+                x-data="loginForm()"
+                @submit.prevent="submit"
+                novalidate
+            >
                 <div class="input-group mb-3">
-                    <input type="email" class="form-control" placeholder="Email" />
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="Email"
+                        x-model="email"
+                        :disabled="loading"
+                        required
+                    />
                     <div class="input-group-text">
                         <span class="bi bi-envelope"></span>
                     </div>
                 </div>
                 <div class="input-group mb-3">
-                    <input type="password" class="form-control" placeholder="Password" />
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Password"
+                        x-model="password"
+                        :disabled="loading"
+                        required
+                    />
                     <div class="input-group-text">
                         <span class="bi bi-lock-fill"></span>
                     </div>
@@ -132,7 +153,12 @@
                     <!-- /.col -->
                     <div class="col-4">
                         <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-primary">Sign In</button>
+                            <button
+                                type="submit"
+                                class="btn btn-primary"
+                                :disabled="loading"
+                                x-text="loading ? 'Signing in...' : 'Sign In'"
+                            ></button>
                         </div>
                     </div>
                     <!-- /.col -->
@@ -145,6 +171,60 @@
     </div>
 </div>
 <!-- /.login-box -->
+
+<!--begin::Login Form Logic-->
+<script>
+    function loginForm() {
+        return {
+            email: '',
+            password: '',
+            loading: false,
+            loginPath: @json(route('login')),
+            async submit() {
+                if (this.loading) return;
+                this.loading = true;
+                const Toast = Swal.mixin({
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true,
+                });
+                try {
+                    const response = await fetch('{{ route('login.store') }}', {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                        },
+                        body: new FormData(this.$el),
+                    });
+                    if (response.ok) {
+                        const finalPath = new URL(response.url, window.location.origin).pathname;
+                        if (finalPath === new URL(this.loginPath, window.location.origin).pathname) {
+                            Toast.fire({ icon: 'error', title: 'Email atau password salah.' });
+                        } else {
+                            Toast.fire({ icon: 'success', title: 'Login berhasil' });
+                            window.location.href = response.url;
+                        }
+                        return;
+                    }
+                    if (response.status === 429) {
+                        Toast.fire({ icon: 'error', title: 'Terlalu banyak percobaan. Coba lagi nanti.' });
+                    } else {
+                        Toast.fire({ icon: 'error', title: 'Login gagal. Silakan coba lagi.' });
+                    }
+                } catch (err) {
+                    Toast.fire({ icon: 'error', title: 'Tidak dapat terhubung ke server.' });
+                } finally {
+                    this.loading = false;
+                }
+            },
+        };
+    }
+</script>
+<!--end::Login Form Logic-->
 
 <!--begin::Third Party Plugin(OverlayScrollbars)-->
 <script src="{{ asset('vendor/overlayscrollbars/overlayscrollbars.browser.es6.min.js') }}"></script>

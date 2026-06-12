@@ -65,3 +65,14 @@ test('users can logout', function () {
 
     $this->assertGuest();
 });
+
+test('login view renders alpine form and required scripts', function () {
+    $response = $this->get(route('login'));
+
+    $response->assertOk();
+    $response->assertSee('x-data="loginForm()"', false);
+    $response->assertSee('vendor/alpinejs/alpine.min.js', false);
+    $response->assertSee('vendor/sweetalert2/sweetalert2.min.js', false);
+    $response->assertSee('vendor/toastr/toastr.min.js', false);
+    $response->assertSee('name="csrf-token"', false);
+});
